@@ -57,11 +57,15 @@ export function homeMarkdown(): string {
     '',
   );
 
+  out.push('Upcoming:', '');
   if (nextEvents.length > 0) {
-    out.push('Upcoming:', '');
     for (const e of nextEvents) out.push(`- ${e.when}: [${e.name}](${e.url}), ${e.where}. ${e.what}`);
-    out.push('');
+  } else {
+    const x = socials.find((s) => s.id === 'x')!;
+    const bluesky = socials.find((s) => s.id === 'bluesky')!;
+    out.push(`More events to come. Follow me on [LinkedIn](${linkedin.url}), [X](${x.url}) or [Bluesky](${bluesky.url}) for the next dates, or [invite me to speak at yours](${SITE}/#contact).`);
   }
+  out.push('');
 
   for (const t of talks) {
     const url = t.youtube ? yt(t.youtube) : t.links?.[0]?.url;
