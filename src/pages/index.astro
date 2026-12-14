@@ -12,6 +12,8 @@ const fmt = (d: string) =>
   new Date(d + 'T12:00:00Z').toLocaleDateString('en-GB', { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' });
 const yt = (id: string) => `https://www.youtube.com/watch?v=${id}`;
 const linkedin = socials.find((s) => s.id === 'linkedin')!;
+const x = socials.find((s) => s.id === 'x')!;
+const bluesky = socials.find((s) => s.id === 'bluesky')!;
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -110,18 +112,29 @@ const jsonLd = {
       <div class="wrap">
         <div class="section-head"><h2>Talks and interviews</h2></div>
 
-        {nextEvents.length > 0 && (
-          <div class="upcoming">
-            {nextEvents.map((e) => (
+        <div class="upcoming">
+          {nextEvents.length > 0 ? (
+            nextEvents.map((e) => (
               <div class="card event">
                 <span class="tag">Upcoming</span>
                 <span class="when">{e.when}</span>
                 <a class="name" href={e.url} target="_blank" rel="noopener">{e.name} ↗</a>
                 <span>{e.where}. {e.what}</span>
               </div>
-            ))}
-          </div>
-        )}
+            ))
+          ) : (
+            <div class="card event">
+              <span class="tag">Upcoming</span>
+              <span class="name">More events to come.</span>
+              <span>
+                Follow me on <a href={linkedin.url} target="_blank" rel="noopener">LinkedIn</a>,{' '}
+                <a href={x.url} target="_blank" rel="noopener">X</a> or{' '}
+                <a href={bluesky.url} target="_blank" rel="noopener">Bluesky</a> for the next dates, or{' '}
+                <a href="#contact">invite me to speak at yours</a>.
+              </span>
+            </div>
+          )}
+        </div>
 
         <div class="talks">
           {talks.map((t) => (

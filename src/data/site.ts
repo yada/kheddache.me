@@ -54,16 +54,7 @@ export const projects = [
 ];
 
 // Upcoming events. Hidden automatically after `end` at build time (Netlify rebuilds on every push).
-export const upcoming = [
-  {
-    end: '2026-12-03',
-    when: 'Dec 1-3, 2026',
-    name: 'FOST Paris',
-    where: 'CNIT Forest, Paris La Défense',
-    what: 'At the Microcks and reShapr booth.',
-    url: 'https://joinfost.io/events/paris',
-  },
-];
+export const upcoming: { end: string; when: string; name: string; where: string; what: string; url: string }[] = [];
 
 export type Talk = {
   date: string;
