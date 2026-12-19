@@ -180,6 +180,7 @@ export const courses = [
 ];
 
 export const posts = [
+  { date: '2026-12-19', site: 'reshapr.io', title: 'Swift MCP SDK 1.0 and reShapr: From an Existing API to a Swift MCP Client in 13 Lines', url: 'https://reshapr.io/blog/swift-sdk-and-reshapr' },
   { date: '2026-11-23', site: 'reshapr.io', title: 'Skills over MCP in reShapr 1.2: Teach Agents How to Use Your APIs', url: 'https://reshapr.io/blog/reshapr-skills-over-mcp' },
   { date: '2026-11-19', site: 'reshapr.io', title: 'reShapr on apple/container: One VM per Container on Your Mac', url: 'https://reshapr.io/blog/reshapr-on-apple-container' },
   { date: '2026-09-22', site: 'reshapr.io', title: 'reShapr 1.0.0: Crossing Our First Stability Gate', url: 'https://reshapr.io/blog/reshapr-1.0.0-release' },
